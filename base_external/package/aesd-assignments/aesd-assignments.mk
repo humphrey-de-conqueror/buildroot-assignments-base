@@ -4,10 +4,12 @@
 #
 ##############################################################
 
-AESD_ASSIGNMENTS_VERSION = 2fdf07b2a99c71af4829ed74034c4083b66d5889
+AESD_ASSIGNMENTS_VERSION = d3c6885d542f8853c3c4bec58034246c042d5801
 AESD_ASSIGNMENTS_SITE = git@github.com:humphrey-de-conqueror/aesd-assignments.git
 AESD_ASSIGNMENTS_SITE_METHOD = git
 AESD_ASSIGNMENTS_GIT_SUBMODULES = YES
+
+AESD_ASSIGNMENTS_MODULE_SUBDIRS = aesd-char-driver
 
 define AESD_ASSIGNMENTS_BUILD_CMDS
 	$(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)/finder-app clean
@@ -35,6 +37,13 @@ define AESD_ASSIGNMENTS_INSTALL_TARGET_CMDS
 
 	$(INSTALL) -D -m 0755 $(@D)/server/aesdsocket-start-stop \
 		$(TARGET_DIR)/etc/init.d/S99aesdsocket
+
+	$(INSTALL) -D -m 0755 $(@D)/aesd-char-driver/aesdchar_load \
+		$(TARGET_DIR)/usr/bin/aesdchar_load
+
+	$(INSTALL) -D -m 0755 $(@D)/aesd-char-driver/aesdchar_unload \
+		$(TARGET_DIR)/usr/bin/aesdchar_unload
 endef
 
+$(eval $(kernel-module))
 $(eval $(generic-package))
