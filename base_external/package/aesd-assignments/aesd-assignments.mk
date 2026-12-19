@@ -4,7 +4,7 @@
 #
 ##############################################################
 
-AESD_ASSIGNMENTS_VERSION = d3c6885d542f8853c3c4bec58034246c042d5801
+AESD_ASSIGNMENTS_VERSION = 5b9dc7092a3660eb3f66b5b6f639c87cf2a2f84f
 AESD_ASSIGNMENTS_SITE = git@github.com:humphrey-de-conqueror/aesd-assignments.git
 AESD_ASSIGNMENTS_SITE_METHOD = git
 AESD_ASSIGNMENTS_GIT_SUBMODULES = YES
